@@ -1,12 +1,27 @@
-import React from "react";
+"use client";
+
+import { useRef } from "react";
 import ArrowIcon from "@/public/assets/arrow-right.svg";
 import cogImage from "@/public/assets/cog.png";
 import Image from "next/image";
 import CylinderImage from "@/public/assets/cylinder.png";
 import NoodleImage from "@/public/assets/noodle.png";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+
 const Hero = () => {
+    const heroRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: heroRef,
+        offset: ['start end', 'end start'] 
+    })
+    const translateY = useTransform(scrollYProgress, [0,1], [150, -150])
+
+    // useMotionValueEvent(scrollYProgress, 'change', (latestValue) => console.log(latestValue))
+
+    // start and end cuman di sini doang alias endnya adalah backgground biru yaitu 1
     return (
         <section
+            ref={heroRef}
             className="pt-8 pb-20 md:pt-5 md:pb-10
             bg-[radial-gradient(ellipse_180%_120%_at_bottom_left,#183EC2_0%,#183EC2_10%,#A5B4FC_45%,#EAEEFE_65%,#ffffff_85%)]"
         >
@@ -38,24 +53,42 @@ const Hero = () => {
                         </div>
                     </div>
                     <div className="mt-20 md:mt-0 md:h-[638px] md:flex-1 relative">
-                        <Image
-                            src={cogImage}
+                        <motion.img
+                            src={cogImage.src}
                             alt="cog image"
                             className="md:absolute h-full md:w-auto md:max-w-none md:left-6 lg:left-0"
+                            animate={{
+                                translateY: [-30, 30],
+                            }}
+                            transition={{
+                                repeat: Infinity,
+                                repeatType: "mirror",
+                                duration: 3,
+                                ease: "easeInOut"
+                            }}
                         />
-                        <Image
-                            src={CylinderImage}
+                        {/* kita mau pake motion untuk -translate-y-[30px] balik ke translate-y-[30px] bolak balik */}
+                        <motion.img
+                            src={CylinderImage.src}
                             width={220}
                             height={220}
                             alt="Cylinder image"
                             className="hidden md:block -top-8 -left-32 md:absolute"
+                            style={{
+                                translateY: translateY
+                            }}
                         />
-                        <Image
-                            src={NoodleImage}
+                        <motion.img
+                            src={NoodleImage.src}
                             width={220}
                             alt="Noodle image"
-                            className="hidden lg:block absolute top-[524px] left-[448px] rotate-[30deg]"
+                            className="hidden lg:block absolute top-[524px] left-[448px]"
+                            style={{
+                                rotate: 30,
+                                translateY: translateY
+                            }}
                         />
+                        {/* rotate-[30deg] */}
                     </div>
                 </div>
             </div>

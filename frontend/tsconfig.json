@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "components/sections/CallToAction.jsx", "components/sections/Footer.jsx", "components/sections/Hero.jsx", "components/sections/ProductShowcase.jsx"  ],
+, "components/sections/CallToAction.tsx", "components/sections/Footer.jsx", "components/sections/Hero.tsx", "components/sections/ProductShowcase.tsx"  ],
   "exclude": ["node_modules"]
 }

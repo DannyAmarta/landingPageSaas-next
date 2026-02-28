@@ -13,7 +13,7 @@
     }
 
     .container-custom{
-        @apply mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12;
+        @apply mx-auto w-full max-w-full px-5 md:px-8 lg:px-12;
     }
 
     .logo-ticker-image{
