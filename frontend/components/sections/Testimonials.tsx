@@ -135,26 +135,29 @@ export const Testimonials = () => {
   return (
     <section className="bg-white">
       <div className="container container-custom">
-        <div className="section-heading">
-          <div className="flex justify-center">
-            <div className="tag">Testimonials</div>
+        {/* <div className="fle"> */}
+          <div className="section-heading">
+            <div className="flex justify-center">
+              <div className="tag">Testimonials</div>
+            </div>
+            <h2 className="section-title mt-5">What our users say</h2>
+            <p className="section-description mt-5">
+              From intuitive design to powerful features, our app has
+              become an essential tool for users around the world.
+            </p>
+            <div className="flex
+            mt-10
+            [mask-image:linear-gradient(to_bottom,transparent,black,50%,black,75%,transparent)] items-center md:items-start max-h-[1200px]
+            overflow-hidden lg:w-[150%]
+            justify-center
+            lg:-translate-x-[17%]">
+              {/* jangan gap-6 */}
+              <TestimonialsColumn testimonials={firstColumn} duration={15}/>
+              <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={19}/>
+              <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={17}/>
+            </div>
           </div>
-          <h2 className="section-title mt-5">What our users say</h2>
-          <p className="section-description mt-5">
-            From intuitive design to powerful features, our app has
-            become an essential tool for users around the world.
-          </p>
-          <div className="flex justify-center
-
-          mt-10
-          [mask-image:linear-gradient(to_bottom,transparent,black,50%,black,75%,transparent)] items-center md:items-start max-h-[1200px]
-          overflow-hidden">
-            {/* jangan gap-6 */}
-            <TestimonialsColumn testimonials={firstColumn} duration={15}/>
-            <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={19}/>
-            <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={17}/>
-          </div>
-        </div>
+        {/* </div> */}
       </div>
     </section>
   );

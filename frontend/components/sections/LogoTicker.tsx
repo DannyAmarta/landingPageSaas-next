@@ -11,7 +11,7 @@ import { motion } from "framer-motion";
  
 const LogoTicker = () => {
     return (
-        <div className="py-8 md:py-12">
+        <div className="py-8 md:py-12 z-20">
             <div className="container container-custom">
                 <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black,transparent)]">
                     <motion.div className="flex gap-14 flex-none pr-14" animate={{

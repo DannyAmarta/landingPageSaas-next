@@ -16,7 +16,7 @@ const CallToAction = () => {
     const translateY = useTransform(scrollYProgress, [0,1], [150,-150])
 
     return (
-        <section ref={sectionRef} className="bg-gradient-to-b from-white to-[#D2DCFF] py-30">
+        <section ref={sectionRef} className="bg-gradient-to-b from-white to-[#D2DCFF] py-30 overflow-hidden">
             {/* ini aslinya py cuman 24 tapi karena kurang alias ga sampe bawah gw tambahin */}
             <div className="container container-custom">
                 <div className="section-heading relative">
