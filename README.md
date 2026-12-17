@@ -401,20 +401,6 @@ In other words, this repository provides the visual foundation for a SaaS market
 
 When adding a new landing page section, create a component under `components/sections/` and import it into `app/page.tsx`.
 
-## Future Improvements
-
-Possible directions for extending the project include:
-
-- Add functional navigation and section anchors.
-- Connect CTA buttons to actual registration or contact flows.
-- Introduce a backend API for dynamic product content.
-- Integrate authentication if the project evolves into a SaaS application.
-- Connect pricing plans to a real subscription and payment system.
-- Manage testimonials and customer logos through a CMS.
-- Improve accessibility and interactive navigation on mobile devices.
-- Add automated testing and continuous integration.
-
-These are potential extensions, not existing features.
 
 ## License
 
